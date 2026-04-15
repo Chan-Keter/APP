@@ -1,0 +1,53 @@
+package com.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+
+import com.screens.dashboard.DashboardScreen
+import com.screens.demo.IntentScreen
+import com.screens.login.LoginScreen
+import com.screens.register.RegisterScreen
+import com.screens.splashscreen.SplashScreen
+import com.screens.products.AddProductScreen
+
+@Composable
+fun AppNavHost(
+    modifier: Modifier = Modifier,
+    navController: NavHostController = rememberNavController(),
+    startDestination: String = ROUTE_SPLASH
+) {
+    NavHost(
+        navController = navController,
+        modifier = modifier,
+        startDestination = startDestination
+    ) {
+
+        composable(ROUTE_LOGIN) {
+            LoginScreen(navController)
+        }
+
+        composable(ROUTE_REGISTER) {
+            RegisterScreen(navController)
+        }
+
+        composable(ROUTE_DASHBOARD) {
+            DashboardScreen(navController)
+        }
+
+        composable(ROUTE_SPLASH) {
+            SplashScreen(navController)
+        }
+
+        composable(ROUTE_ADDPRODUCT) {
+            AddProductScreen()
+        }
+
+        composable(ROUTE_MYINTENTS) {
+            IntentScreen(navController)
+        }
+    }
+}

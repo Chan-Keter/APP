@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "274863124827",
+    "project_id": "chan-cf8e9",
+    "storage_bucket": "chan-cf8e9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:274863124827:android:284f484bee83e71f7faa7e",
+        "android_client_info": {
+          "package_name": "com.darrius.chan"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDN1Sml9b8wQQPtItSj4-Sp4UZuhQSwGQw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
