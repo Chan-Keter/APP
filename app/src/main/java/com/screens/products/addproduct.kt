@@ -16,12 +16,14 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.layout.ContentScale
+import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import com.darrius.chan.R
+import com.data.ProductViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AddProductScreen() {
+fun AddProductScreen(navController: NavHostController) {
 
     var name by remember { mutableStateOf("") }
     var price by remember { mutableStateOf("") }
@@ -29,6 +31,7 @@ fun AddProductScreen() {
     var imageUri by remember { mutableStateOf<Uri?>(null) }
 
     val context = LocalContext.current
+    val myproductviewmodel =  ProductViewModel(navController as NavHostController, context)
 
     val imagePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
@@ -124,20 +127,31 @@ fun AddProductScreen() {
 
             Button(
                 onClick = {
+
+
                     if (name.isBlank() || price.isBlank() || description.isBlank() || imageUri == null) {
                         Toast.makeText(
                             context,
                             "All fields including image are required",
                             Toast.LENGTH_LONG
                         ).show()
-                    } else {
-                        Toast.makeText(context, "Product Added!", Toast.LENGTH_LONG).show()
-
-                        name = ""
-                        price = ""
-                        description = ""
-                        imageUri = null
+                        return@Button
                     }
+
+
+                    myproductviewmodel.uploadProduct(
+                        imageUri = imageUri,
+                        name = name,
+                        price = price,
+                        description = description
+                    )
+
+                    Toast.makeText(context, "Product Added!", Toast.LENGTH_LONG).show()
+
+
+                    name = ""
+                    price = ""
+                    description = ""
                 },
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -150,5 +164,5 @@ fun AddProductScreen() {
 @Preview(showBackground = true)
 @Composable
 fun AddProductScreenPreview() {
-    AddProductScreen()
+
 }

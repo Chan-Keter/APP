@@ -7,27 +7,30 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.FirebaseDatabase
 import com.navigation.ROUTE_DASHBOARD
 import com.navigation.ROUTE_LOGIN
-import com.navigation.ROUTE_REGISTER
 
 data class User(
-    val fullname: String,
-    val email: String,
-    val password: String,
-    val uid: String
+    val fullname: String = "",
+    val email: String = "",
+    val password: String = "",
+    val uid: String = ""
 )
 
 class AuthViewModel(
-    var navController: NavHostController,
-    var context: Context
-
+    private val navController: NavHostController,
+    private val context: Context
 ) {
 
-    private var mAuth = FirebaseAuth.getInstance()
+    private val mAuth = FirebaseAuth.getInstance()
 
-    fun signup(fullname: String, email: String, password: String, confirmation: String) {
+    fun signup(
+        fullname: String,
+        email: String,
+        password: String,
+        confirmation: String
+    ) {
 
-        if (email.isBlank() || password.isBlank() || confirmation.isBlank()) {
-            Toast.makeText(context, "Email and password cannot be blank", Toast.LENGTH_LONG).show()
+        if (email.isBlank() || password.isBlank() || confirmation.isBlank() || fullname.isBlank()) {
+            Toast.makeText(context, "All fields are required", Toast.LENGTH_LONG).show()
             return
         }
 
@@ -37,37 +40,51 @@ class AuthViewModel(
         }
 
         mAuth.createUserWithEmailAndPassword(email, password)
-            .addOnCompleteListener {
+            .addOnCompleteListener { task ->
 
-                if (it.isSuccessful) {
+                if (task.isSuccessful) {
 
                     val uid = mAuth.currentUser?.uid
 
                     if (uid != null) {
 
-                        val userdata = User(
-                            fullname,
-                            email,
-                            password,
-                            uid
+                        val user = User(
+                            fullname = fullname,
+                            email = email,
+                            password = password,
+                            uid = uid
                         )
 
-                        val regRef = FirebaseDatabase.getInstance()
+                        val ref = FirebaseDatabase.getInstance()
                             .getReference("Users/$uid")
 
-                        regRef.setValue(userdata).addOnCompleteListener { task ->
+                        ref.setValue(user)
+                            .addOnCompleteListener { dbTask ->
 
-                            if (task.isSuccessful) {
-                                Toast.makeText(context, "User registered successfully", Toast.LENGTH_LONG).show()
-                                navController.navigate(ROUTE_LOGIN)
-                            } else {
-                                Toast.makeText(context, "Failed to save user data", Toast.LENGTH_LONG).show()
+                                if (dbTask.isSuccessful) {
+                                    Toast.makeText(
+                                        context,
+                                        "Registration successful",
+                                        Toast.LENGTH_LONG
+                                    ).show()
+
+                                    navController.navigate(ROUTE_LOGIN)
+                                } else {
+                                    Toast.makeText(
+                                        context,
+                                        "Failed to save user data",
+                                        Toast.LENGTH_LONG
+                                    ).show()
+                                }
                             }
-                        }
                     }
 
                 } else {
-                    Toast.makeText(context, "Registration failed", Toast.LENGTH_LONG).show()
+                    Toast.makeText(
+                        context,
+                        task.exception?.message ?: "Registration failed",
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
     }
@@ -80,13 +97,17 @@ class AuthViewModel(
         }
 
         mAuth.signInWithEmailAndPassword(email, password)
-            .addOnCompleteListener {
+            .addOnCompleteListener { task ->
 
-                if (it.isSuccessful) {
-                    Toast.makeText(context, "Successfully logged in", Toast.LENGTH_LONG).show()
+                if (task.isSuccessful) {
+                    Toast.makeText(context, "Login successful", Toast.LENGTH_LONG).show()
                     navController.navigate(ROUTE_DASHBOARD)
                 } else {
-                    Toast.makeText(context, "Error logging in", Toast.LENGTH_LONG).show()
+                    Toast.makeText(
+                        context,
+                        task.exception?.message ?: "Login failed",
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
     }
@@ -97,4 +118,6 @@ class AuthViewModel(
             popUpTo(0)
         }
     }
+
+    fun signapp(fullname: String, email: String, password: String, confirmpass: String) {}
 }

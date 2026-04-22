@@ -9,3 +9,7 @@ const val ROUTE_SPLASH="splash"
 const val  ROUTE_ADDPRODUCT="Products"
 
 const val ROUTE_MYINTENTS="myintents"
+
+const val ROUTE_LISTPRODUCTS="Products"
+
+const val ROUTE_UPDATEPRODUCT="UpdateProduct"

@@ -36,7 +36,7 @@ fun LoginScreen(navController: NavHostController) {
 
     val context = LocalContext.current
 
-    // ✅ FIX: create AuthViewModel properly
+
     val myauth = remember(navController, context) {
         AuthViewModel(navController, context)
     }

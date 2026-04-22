@@ -17,6 +17,7 @@ import androidx.navigation.compose.rememberNavController
 
 import com.google.firebase.auth.FirebaseAuth
 import com.navigation.ROUTE_ADDPRODUCT
+import com.navigation.ROUTE_LISTPRODUCTS
 import com.navigation.ROUTE_LOGIN
 import com.navigation.ROUTE_MYINTENTS
 import com.screens.Homnescreen.HomeCard
@@ -105,7 +106,7 @@ fun DashboardScreen(navController: NavHostController) {
 
             HomeCard(
                 title = "ADD Product",
-                background = Color.Unspecified,
+                background = Color.Green,
                 onclick = { navController.navigate(ROUTE_ADDPRODUCT) }
             )
 
@@ -125,6 +126,11 @@ fun DashboardScreen(navController: NavHostController) {
                 title = "My Intents",
                 background = Color.Red,
                 onclick = { navController.navigate(ROUTE_MYINTENTS) }
+            )
+            HomeCard(
+                title = "My Intents",
+                background = Color.Red,
+                onclick = { navController.navigate(ROUTE_LISTPRODUCTS) }
             )
         }
     }

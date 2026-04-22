@@ -17,21 +17,24 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-
+import androidx.compose.ui.platform.LocalContext
+import com.data.AuthViewModel
 import com.navigation.ROUTE_LOGIN
 
 @Composable
 fun RegisterScreen(navController: NavHostController) {
 
     val scrollState = rememberScrollState()
+    val context = LocalContext.current
 
     var fullname by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var confirmpass by remember { mutableStateOf("") }
+
+    val myauth = AuthViewModel(navController, context)
 
     Column(
         modifier = Modifier
@@ -111,6 +114,7 @@ fun RegisterScreen(navController: NavHostController) {
 
         Button(
             onClick = {
+                myauth.signup(fullname, email, password, confirmpass)
                 navController.navigate(ROUTE_LOGIN)
             },
             modifier = Modifier

@@ -43,10 +43,16 @@ fun AppNavHost(
         }
 
         composable(ROUTE_ADDPRODUCT) {
-            AddProductScreen()
+            AddProductScreen(navController)
         }
 
         composable(ROUTE_MYINTENTS) {
+            IntentScreen(navController)
+        }
+        composable(ROUTE_LISTPRODUCTS){
+            IntentScreen( navController)
+        }
+        composable(ROUTE_UPDATEPRODUCT){
             IntentScreen(navController)
         }
     }
